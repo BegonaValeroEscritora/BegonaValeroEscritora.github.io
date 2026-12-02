@@ -69,7 +69,7 @@ export const años = (lista: Noticia[]) => [...new Set(lista.map((n) => n.data.f
 
 export const extracto = (n: Noticia, palabras = 40) => {
   if (n.data.subtitulo) return n.data.subtitulo;
-  const texto = (n.body ?? '').replace(/<[^>]+>/g, ' ').replace(/[#*_>\[\]()]/g, '').replace(/\s+/g, ' ').trim();
+  const texto = (n.body ?? '').replace(/<[^>]+>/g, ' ').replace(/[#*_>\[\]()]/g, '').replace(/\s+/g, ' ').replace(/ ([.,;:!?»])/g, '$1').trim();
   const w = texto.split(' ');
   return w.length > palabras ? w.slice(0, palabras).join(' ') + '…' : texto;
 };
