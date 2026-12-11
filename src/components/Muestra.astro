@@ -1,24 +1,18 @@
 ---
-// «Empieza a leer»: primera página como vista previa y enlace al PDF del primer capítulo.
+// «Empieza a leer»: caja enlazada al PDF del primer capítulo, con la primera página como vista previa.
 import { Image } from 'astro:assets';
 import type { Libro } from '../lib/contenido';
 
 interface Props { libro: Libro; }
 const { libro } = Astro.props;
 const m = libro.data.muestra!;
-const pdf = m.pdf.split('/').pop();
 ---
-<section class="muestra" id="leer">
-  <a class="muestra-pagina" href={m.pdf} target="_blank" aria-label={`Leer ${m.titulo.toLowerCase()} de ${libro.data.titulo} (PDF)`}>
-    <Image src={m.pagina} alt="" widths={[220, 440]} sizes="(max-width: 700px) 120px, 180px" quality={75} />
-  </a>
-  <div>
-    <div class="eyebrow">Empieza a leer</div>
-    <h2>{m.titulo}</h2>
-    <p>Las primeras {m.paginas} páginas de <i>{libro.data.titulo}</i>, tal y como aparecen en el libro.</p>
-    <div class="actions">
-      <a class="btn primary" href={m.pdf} target="_blank">Leer ahora</a>
-      <a class="btn ghost" href={m.pdf} download={pdf}>Descargar PDF</a>
-    </div>
-  </div>
-</section>
+<a class="muestra" id="leer" href={m.pdf} target="_blank">
+  <span class="muestra-pagina"><Image src={m.pagina} alt="" widths={[220, 440]} sizes="(max-width: 700px) 110px, 150px" quality={75} /></span>
+  <span class="cuerpo">
+    <span class="eyebrow">Empieza a leer</span>
+    <strong>{m.titulo}</strong>
+    <span class="texto">Las primeras {m.paginas} páginas de <i>{libro.data.titulo}</i>, tal y como aparecen en el libro (PDF).</span>
+    <span class="more">Leer ahora <span aria-hidden="true">→</span></span>
+  </span>
+</a>
