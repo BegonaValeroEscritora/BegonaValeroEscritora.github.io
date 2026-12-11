@@ -30,6 +30,11 @@ ediciones:
     editorial: Finna
     portada: ./portada-polaca.jpg
     noticia: 2026-10-27-edicion-polaca-cervantes
+muestra:
+  pdf: /media/primer-capitulo-un-testigo-llamado-cervantes.pdf
+  titulo: La carta de Cervantes a su madre y el primer capítulo
+  paginas: 17
+  pagina: ./primera-pagina.jpg
 ---
 
 Basada en hechos reales, *Un testigo llamado Cervantes* narra una insólita historia donde el egoísmo, la envidia y los celos se conjugan ante una justicia que no atiende a razones. Solo la verdadera amistad y el ingenio se aliarán para buscar una justa sentencia.

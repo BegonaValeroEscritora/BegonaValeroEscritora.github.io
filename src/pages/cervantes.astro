@@ -92,6 +92,7 @@ const titulo = 'Cervantes en Valencia: la historia real detrás de Un testigo ll
           <p>Una historia de amistad, intriga, apuestas y justicia, reconstruida a partir de la investigación histórica.</p>
           <div class="actions">
             <a class="btn primary" href={fichaLibro}>Descubrir la novela</a>
+            {libro.data.muestra && <a class="btn ghost" href={libro.data.muestra.pdf} target="_blank">Leer el primer capítulo</a>}
             <a class="btn ghost" href={`${fichaLibro}#comprar`}>Dónde comprarla</a>
           </div>
         </div>
